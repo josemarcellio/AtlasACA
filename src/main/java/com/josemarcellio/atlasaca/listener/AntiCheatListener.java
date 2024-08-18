@@ -17,8 +17,6 @@ public class AntiCheatListener implements Listener {
     @EventHandler
     public void onGrimFlag(FlagEvent event) {
         String reason = event.getCheck().getCheckName().toLowerCase();
-        AtlasACA.getBanManager().addVulcanFlaggedPlayer(event.getPlayer().getUniqueId(),
-                reason.replace("simulation", "invalidmovement")
-                        .replace("knockback", "velocity"));
+        AtlasACA.getBanManager().addVulcanFlaggedPlayer(event.getPlayer().getUniqueId(), reason);
     }
 }

@@ -46,7 +46,8 @@ public class BanManager {
             String reason = entry.getKey();
             int count = entry.getValue();
             if (count > 1) {
-                formattedReasons.add(reason + " (x" + count + ")");
+                formattedReasons.add(reason);
+                //formattedReasons.add(reason + " (x" + count + ")");
             } else {
                 formattedReasons.add(reason);
             }
