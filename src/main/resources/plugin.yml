@@ -1,0 +1,14 @@
+name: AtlasAntiCheatAddition
+version: 1.0.0
+main: com.josemarcellio.atlasaca.AtlasACA
+author: JoseMarcellio
+description: Atlas Anti Cheat Addition
+api-version: 1.13
+load: POSTWORLD
+depend:
+  - Vulcan
+  - packetevents
+  - GrimAC
+commands:
+  banmanager:
+    aliases: []

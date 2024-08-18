@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id "com.github.johnrengelman.shadow" version "7.1.2"
+}
+
+group 'com.josemarcellio.atlasaca'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs 'dependencies'
+    }
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url "https://repo.codemc.io/repository/maven-releases/" }
+}
+
+dependencies {
+    compileOnly 'com.github.retrooper:packetevents-spigot:2.4.0'
+    fileTree(dir: 'dependencies', include: '*.jar').each { file ->
+        compileOnly files(file)
+    }
+    compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
+
+shadowJar {
+    archiveFileName = "AtlasAntiCheatAddition.jar"
+    //relocate 'com.cryptomorin.xseries', 'com.josemarcellio.atlashelper.xseries'
+}
